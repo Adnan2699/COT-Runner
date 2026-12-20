@@ -139,55 +139,97 @@
           <p id="dashStatus" class="text-sm text-slate-600"></p>
         </div>
 
-        <div class="mt-3 grid grid-cols-2 gap-3">
-          <div class="rounded-xl bg-white border-2 border-ink/15 p-4">
-            <p class="font-semibold text-slate-700">COT pending</p>
-            <p id="statPending" class="font-cond text-5xl font-bold leading-none mt-1">-</p>
-          </div>
-          <div class="rounded-xl bg-white border-2 border-ink/15 p-4">
-            <p class="font-semibold text-slate-700">COT done</p>
-            <p id="statDone" class="font-cond text-5xl font-bold leading-none mt-1 text-go">-</p>
-          </div>
-          <div class="col-span-2 rounded-xl bg-white border-2 border-ink/15 p-4 flex items-end justify-between gap-4">
-            <div>
-              <p class="font-semibold text-slate-700">COT di luar inventory</p>
-              <p id="statOutside" class="font-cond text-5xl font-bold leading-none mt-1">-</p>
+        <div class="mt-3 grid grid-cols-2 gap-2" role="tablist" aria-label="Jenis COT">
+          <button id="subTabInv" type="button" role="tab" aria-selected="true"
+                  class="h-12 rounded-lg font-bold border-2 bg-ink text-white border-ink">COT Inventory</button>
+          <button id="subTabOut" type="button" role="tab" aria-selected="false"
+                  class="h-12 rounded-lg font-bold border-2 bg-white text-ink border-ink/15">COT Diluar Inventory</button>
+        </div>
+
+        <!-- ===== Sub-tab: COT Inventory ===== -->
+        <div id="sub-inv">
+          <div class="mt-3 grid grid-cols-2 gap-3">
+            <div class="rounded-xl bg-white border-2 border-ink/15 p-4">
+              <p class="font-semibold text-slate-700">COT pending</p>
+              <p id="statPending" class="font-cond text-5xl font-bold leading-none mt-1">-</p>
             </div>
-            <div class="text-right">
+            <div class="rounded-xl bg-white border-2 border-ink/15 p-4">
+              <p class="font-semibold text-slate-700">COT done</p>
+              <p id="statDone" class="font-cond text-5xl font-bold leading-none mt-1 text-go">-</p>
+            </div>
+          </div>
+
+          <div class="mt-3 rounded-xl bg-white border-2 border-ink/15 p-4">
+            <div class="flex items-baseline justify-between">
+              <p class="font-semibold">Progress penarikan COT</p>
+              <p id="progressPct" class="font-cond text-3xl font-bold">0%</p>
+            </div>
+            <div class="mt-2 h-4 rounded-full bg-slate-200 overflow-hidden"
+                 role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+              <div id="progressBar" class="h-full bg-go" style="width:0%"></div>
+            </div>
+            <p id="progressNote" class="mt-2 text-sm text-slate-700"></p>
+          </div>
+
+          <h3 class="mt-5 font-cond text-2xl font-bold">COT dengan binded terbesar <span id="topCount" class="text-base font-semibold text-slate-600"></span></h3>
+          <div class="mt-2 rounded-xl bg-white border-2 border-ink/15 overflow-auto max-h-[65vh]">
+            <table class="w-full text-left">
+              <thead class="bg-ink text-white sticky top-0">
+                <tr>
+                  <th class="py-2 pl-3 pr-2 font-semibold w-10">#</th>
+                  <th class="py-2 px-2 font-semibold">COT</th>
+                  <th class="py-2 px-2 font-semibold">Staging area</th>
+                  <th class="py-2 px-2 font-semibold text-right">Total order</th>
+                  <th class="py-2 pl-2 pr-3 font-semibold text-right">Binded</th>
+                </tr>
+              </thead>
+              <tbody id="topBody">
+                <tr><td colspan="5" class="p-4 text-slate-600">Memuat data…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ===== Sub-tab: COT Diluar Inventory ===== -->
+        <div id="sub-out" class="hidden">
+          <div class="mt-3 grid grid-cols-3 gap-3">
+            <div class="rounded-xl bg-white border-2 border-ink/15 p-3">
+              <p class="font-semibold text-slate-700">COT pending</p>
+              <p id="outPending" class="font-cond text-4xl font-bold leading-none mt-1">-</p>
+            </div>
+            <div class="rounded-xl bg-white border-2 border-ink/15 p-3">
+              <p class="font-semibold text-slate-700">COT done</p>
+              <p id="outDone" class="font-cond text-4xl font-bold text-go leading-none mt-1">-</p>
+            </div>
+            <div class="rounded-xl bg-white border-2 border-ink/15 p-3">
               <p class="font-semibold text-slate-700">Total binded</p>
-              <p id="statOutsideBinded" class="font-cond text-4xl font-bold leading-none mt-1">-</p>
+              <p id="outBinded" class="font-cond text-4xl font-bold leading-none mt-1">-</p>
             </div>
           </div>
-        </div>
 
-        <div class="mt-3 rounded-xl bg-white border-2 border-ink/15 p-4">
-          <div class="flex items-baseline justify-between">
-            <p class="font-semibold">Progress penarikan COT</p>
-            <p id="progressPct" class="font-cond text-3xl font-bold">0%</p>
+          <div class="mt-3 rounded-xl bg-white border-2 border-ink/15 p-4">
+            <div class="flex items-baseline justify-between">
+              <p class="font-semibold">Progress penarikan COT</p>
+              <p id="outPct" class="font-cond text-3xl font-bold">0%</p>
+            </div>
+            <div class="mt-2 h-4 rounded-full bg-slate-200 overflow-hidden"
+                 role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="outTrack">
+              <div id="outBar" class="h-full bg-go" style="width:0%"></div>
+            </div>
+            <p id="outNote" class="mt-2 text-sm text-slate-700"></p>
           </div>
-          <div class="mt-2 h-4 rounded-full bg-slate-200 overflow-hidden"
-               role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
-            <div id="progressBar" class="h-full bg-go" style="width:0%"></div>
-          </div>
-          <p id="progressNote" class="mt-2 text-sm text-slate-700"></p>
-        </div>
 
-        <h3 class="mt-5 font-cond text-2xl font-bold">COT dengan binded terbesar <span id="topCount" class="text-base font-semibold text-slate-600"></span></h3>
-        <div class="mt-2 rounded-xl bg-white border-2 border-ink/15 overflow-auto max-h-[65vh]">
-          <table class="w-full text-left">
-            <thead class="bg-ink text-white sticky top-0">
-              <tr>
-                <th class="py-2 pl-3 pr-2 font-semibold w-10">#</th>
-                <th class="py-2 px-2 font-semibold">COT</th>
-                <th class="py-2 px-2 font-semibold">Staging area</th>
-                <th class="py-2 px-2 font-semibold text-right">Total order</th>
+          <h3 class="mt-5 font-cond text-2xl font-bold">Daftar COT <span id="outCount" class="text-base font-semibold text-slate-600"></span></h3>
+          <div class="mt-2 rounded-xl bg-white border-2 border-ink/15 overflow-auto max-h-[60vh]">
+            <table class="w-full text-left">
+              <thead class="bg-ink text-white sticky top-0"><tr>
+                <th class="py-2 pl-3 pr-2 font-semibold w-10">#</th><th class="py-2 px-2 font-semibold">COT</th>
+                <th class="py-2 px-2 font-semibold">Staging area</th><th class="py-2 px-2 font-semibold text-right">Total order</th>
                 <th class="py-2 pl-2 pr-3 font-semibold text-right">Binded</th>
-              </tr>
-            </thead>
-            <tbody id="topBody">
-              <tr><td colspan="5" class="p-4 text-slate-600">Memuat data…</td></tr>
-            </tbody>
-          </table>
+              </tr></thead>
+              <tbody id="outBody"><tr><td colspan="5" class="p-4 text-slate-600">Memuat data…</td></tr></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -203,37 +245,6 @@
               <th class="py-2 px-2 font-semibold">Operator</th><th class="py-2 pl-2 pr-3 font-semibold text-right">Lama</th>
             </tr></thead>
             <tbody id="activeBody"><tr><td colspan="4" class="p-4 text-slate-600">Memuat data…</td></tr></tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="panel-out" class="hidden md:col-span-3" aria-label="COT diluar inventory">
-        <div class="flex items-baseline justify-between">
-          <h2 class="font-cond text-3xl font-bold">COT diluar inventory</h2>
-          <p id="outStatus" class="text-sm text-slate-600"></p>
-        </div>
-        <div class="mt-3 rounded-xl bg-white border-2 border-ink/15 p-4">
-          <div class="flex items-baseline justify-between">
-            <p class="font-semibold">Progress hari ini</p>
-            <p id="outPct" class="font-cond text-3xl font-bold">0%</p>
-          </div>
-          <div class="mt-2 h-4 rounded-full bg-slate-200 overflow-hidden"><div id="outBar" class="h-full bg-go" style="width:0%"></div></div>
-          <p id="outNote" class="mt-2 text-sm text-slate-700"></p>
-        </div>
-        <div class="mt-3 grid grid-cols-3 gap-3">
-          <div class="rounded-xl bg-white border-2 border-ink/15 p-3"><p class="font-semibold text-slate-700">Done</p><p id="outDone" class="font-cond text-4xl font-bold text-go leading-none mt-1">-</p></div>
-          <div class="rounded-xl bg-white border-2 border-ink/15 p-3"><p class="font-semibold text-slate-700">Menunggu</p><p id="outWaiting" class="font-cond text-4xl font-bold leading-none mt-1">-</p></div>
-          <div class="rounded-xl bg-white border-2 border-ink/15 p-3"><p class="font-semibold text-slate-700">Dikerjakan</p><p id="outLocked" class="font-cond text-4xl font-bold leading-none mt-1">-</p></div>
-        </div>
-        <h3 class="mt-5 font-cond text-2xl font-bold">Daftar COT <span id="outCount" class="text-base font-semibold text-slate-600"></span></h3>
-        <div class="mt-2 rounded-xl bg-white border-2 border-ink/15 overflow-auto max-h-[60vh]">
-          <table class="w-full text-left">
-            <thead class="bg-ink text-white sticky top-0"><tr>
-              <th class="py-2 pl-3 pr-2 font-semibold w-10">#</th><th class="py-2 px-2 font-semibold">COT</th>
-              <th class="py-2 px-2 font-semibold">Staging area</th><th class="py-2 px-2 font-semibold text-right">Total order</th>
-              <th class="py-2 pl-2 pr-3 font-semibold text-right">Binded</th>
-            </tr></thead>
-            <tbody id="outBody"><tr><td colspan="5" class="p-4 text-slate-600">Memuat data…</td></tr></tbody>
           </table>
         </div>
       </section>
@@ -260,7 +271,6 @@
       <button id="tabTask" type="button" class="h-16 font-bold">Tugas</button>
       <button id="tabDash" type="button" class="h-16 font-bold">Monitor</button>
       <button id="tabActive" type="button" class="h-16 font-bold">Aktif</button>
-      <button id="tabOut" type="button" class="h-16 font-bold">Luar Inv.</button>
       <button id="tabDone" type="button" class="h-16 font-bold">Selesai</button>
     </nav>
   </div>
@@ -334,7 +344,7 @@
   'use strict';
 
   var $ = function (id) { return document.getElementById(id); };
-  var S = { opsId: null, name: '', mode: null, monitor: false, tab: 'task', right: 'dash', task: null, blocked: false, busy: false, scanner: null, scanHandled: false };
+  var S = { opsId: null, name: '', mode: null, monitor: false, sub: 'inv', tab: 'task', right: 'dash', task: null, blocked: false, busy: false, scanner: null, scanHandled: false };
 
   /* ---------- helper ---------- */
   function api(action) {
@@ -462,7 +472,7 @@
     $('view-app').classList.remove('hidden');
     $('greeting').textContent = 'Halo, ' + S.name;
     $('modeLabel').textContent = S.mode || '';
-    $('bottomNav').style.gridTemplateColumns = 'repeat(' + (S.monitor ? 4 : 5) + ', minmax(0, 1fr))';
+    $('bottomNav').style.gridTemplateColumns = 'repeat(' + (S.monitor ? 3 : 4) + ', minmax(0, 1fr))';
     S.right = 'dash';
     setTab(S.monitor ? 'dash' : 'task');
   }
@@ -472,13 +482,13 @@
     var isTask = tab === 'task';
     var span = S.monitor ? 'md:col-span-5' : 'md:col-span-3';
     $('panel-task').className = S.monitor ? 'hidden' : ('md:col-span-2 md:block' + (isTask ? '' : ' hidden'));
-    ['dash', 'out', 'done', 'active'].forEach(function (p) {
+    ['dash', 'done', 'active'].forEach(function (p) {
       var on = p === S.right;
       var cls = span;
       if (on) { cls += ' md:block'; if (isTask) cls += ' hidden'; } else { cls += ' hidden'; }
       $('panel-' + p).className = cls;
     });
-    [['tabTask', 'task'], ['tabDash', 'dash'], ['tabActive', 'active'], ['tabOut', 'out'], ['tabDone', 'done']].forEach(function (t) {
+    [['tabTask', 'task'], ['tabDash', 'dash'], ['tabActive', 'active'], ['tabDone', 'done']].forEach(function (t) {
       $(t[0]).className = 'h-16 font-bold ' + (S.tab === t[1] ? 'bg-ink text-white' : 'text-ink') +
         (t[1] === 'task' && S.monitor ? ' hidden' : '');
     });
@@ -487,8 +497,7 @@
 
   function refreshRight(force) {
     if (!S.opsId || !(S.mode || S.monitor)) return;
-    if (S.right === 'out') refreshOut();
-    else if (S.right === 'done') refreshDone();
+    if (S.right === 'done') refreshDone();
     else if (S.right === 'active') refreshActive();
     else refreshDash(force);
   }
@@ -765,7 +774,21 @@
   }
 
   /* ---------- dashboard ---------- */
+  function setSub(sub) {
+    S.sub = sub;
+    $('sub-inv').classList.toggle('hidden', sub !== 'inv');
+    $('sub-out').classList.toggle('hidden', sub !== 'out');
+    [['subTabInv', 'inv'], ['subTabOut', 'out']].forEach(function (t) {
+      var on = S.sub === t[1];
+      $(t[0]).className = 'h-12 rounded-lg font-bold border-2 ' + (on ? 'bg-ink text-white border-ink' : 'bg-white text-ink border-ink/15');
+      $(t[0]).setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $('dashStatus').textContent = '';
+    refreshDash(true);
+  }
+
   async function refreshDash(force) {
+    if (S.sub === 'out') { refreshOut(); return; }
     try {
       var d = await api('getDashboard', !!force);
       if (!d || d.ok === false) throw new Error((d && d.message) || 'Gagal memuat monitoring.');
@@ -773,6 +796,11 @@
     } catch (e) {
       $('dashStatus').textContent = errMsg(e);
     }
+  }
+
+  // Warna teks COT: DONE hijau, sedang dikerjakan oranye (Missing tetap pakai badge).
+  function cotColor(status) {
+    return status === 'DONE' ? ' text-go' : (status === 'LOCKED' ? ' text-orange-600' : '');
   }
 
   function badge(status) {
@@ -789,8 +817,6 @@
     $('dashStatus').textContent = 'Diperbarui ' + d.updatedAt;
     $('statPending').textContent = fmt(d.pending);
     $('statDone').textContent = fmt(d.done);
-    $('statOutside').textContent = fmt(d.outsideCount);
-    $('statOutsideBinded').textContent = fmt(d.outsideBinded);
     $('progressPct').textContent = d.progress + '%';
     $('progressBar').style.width = Math.min(100, d.progress) + '%';
     $('progressTrack').setAttribute('aria-valuenow', d.progress);
@@ -801,7 +827,7 @@
     $('topCount').textContent = '(' + fmt(rows.length) + ')';
     $('topBody').innerHTML = rows.length ? rows.map(function (r, i) {
       // Done = teks COT hijau, sedang dikerjakan = oranye, Missing tetap pakai badge merah.
-      var warna = r.handled === 'DONE' ? ' text-go' : (r.handled === 'LOCKED' ? ' text-orange-600' : '');
+      var warna = cotColor(r.handled);
       return '<tr class="' + (i % 2 ? 'bg-paper' : '') + '">' +
         '<td class="py-2 pl-3 pr-2 font-cond text-xl font-bold">' + (i + 1) + '</td>' +
         '<td class="py-2 px-2 font-semibold break-all' + warna + '">' + esc(r.cot) +
@@ -817,27 +843,30 @@
     try {
       var d = await api('getOutside');
       if (!d || d.ok === false) throw new Error((d && d.message) || 'Gagal memuat COT diluar inventory.');
-      $('outStatus').textContent = 'Diperbarui ' + d.updatedAt;
+      $('dashStatus').textContent = 'Diperbarui ' + d.updatedAt;
+      $('outPending').textContent = fmt(d.pending);
       $('outDone').textContent = fmt(d.done);
-      $('outWaiting').textContent = fmt(d.waiting);
-      $('outLocked').textContent = fmt(d.locked);
+      $('outBinded').textContent = fmt(d.totalBinded);
       $('outPct').textContent = d.progress + '%';
       $('outBar').style.width = Math.min(100, d.progress) + '%';
-      $('outNote').textContent = fmt(d.done) + ' selesai hari ini, ' + fmt(d.waiting) + ' menunggu, ' +
-        fmt(d.locked) + ' sedang dikerjakan, ' + fmt(d.missing) + ' missing.';
+      $('outTrack').setAttribute('aria-valuenow', d.progress);
+      $('outNote').textContent = fmt(d.done) + ' COT sudah ditarik hari ini, ' + fmt(d.pending) +
+        ' masih pending (' + fmt(d.waiting) + ' menunggu, ' + fmt(d.locked) + ' sedang dikerjakan), ' +
+        fmt(d.missing) + ' missing.';
       var rows = d.items || [];
       $('outCount').textContent = '(' + fmt(rows.length) + ')';
       $('outBody').innerHTML = rows.length ? rows.map(function (r, i) {
         return '<tr class="' + (i % 2 ? 'bg-paper' : '') + '">' +
           '<td class="py-2 pl-3 pr-2 font-cond text-xl font-bold">' + (i + 1) + '</td>' +
-          '<td class="py-2 px-2 font-semibold break-all">' + esc(r.cot) + badge(r.status) +
+          '<td class="py-2 px-2 font-semibold break-all' + cotColor(r.status) + '">' + esc(r.cot) +
+            (r.status === 'MISSING' ? badge('MISSING') : '') +
             (r.by ? '<span class="block text-xs font-normal text-slate-600">' + esc(r.by) + '</span>' : '') + '</td>' +
           '<td class="py-2 px-2">' + esc(r.staging) + '</td>' +
           '<td class="py-2 px-2 text-right font-cond text-xl font-bold">' + fmt(r.total) + '</td>' +
           '<td class="py-2 pl-2 pr-3 text-right font-cond text-xl font-bold">' + fmt(r.binded) + '</td></tr>';
       }).join('') : '<tr><td colspan="5" class="p-4 text-slate-600">Belum ada COT di sheet Need to COTR Diluar Inventory.</td></tr>';
     } catch (e) {
-      $('outStatus').textContent = errMsg(e);
+      $('dashStatus').textContent = errMsg(e);
     }
   }
 
@@ -930,7 +959,8 @@
   $('tabTask').addEventListener('click', function () { setTab('task'); });
   $('tabDash').addEventListener('click', function () { setTab('dash'); });
   $('tabActive').addEventListener('click', function () { setTab('active'); });
-  $('tabOut').addEventListener('click', function () { setTab('out'); });
+  $('subTabInv').addEventListener('click', function () { setSub('inv'); });
+  $('subTabOut').addEventListener('click', function () { setSub('out'); });
   $('tabDone').addEventListener('click', function () { setTab('done'); });
 
   document.addEventListener('pointerdown', unlockAudio, { once: true });
