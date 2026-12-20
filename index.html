@@ -102,8 +102,8 @@
             <p id="taskStaging" class="font-cond text-5xl font-bold leading-tight break-words"></p>
           </div>
           <div class="mt-3 grid grid-cols-2 gap-3">
-            <div><p class="font-semibold">Total order</p><p id="taskTotal" class="font-cond text-4xl font-bold leading-none"></p></div>
-            <div><p class="font-semibold">Binded qty</p><p id="taskBinded" class="font-cond text-4xl font-bold leading-none"></p></div>
+            <div id="taskTotalBox"><p class="font-semibold">Total order</p><p id="taskTotal" class="font-cond text-4xl font-bold leading-none"></p></div>
+            <div><p id="taskBindedLabel" class="font-semibold">Binded qty</p><p id="taskBinded" class="font-cond text-4xl font-bold leading-none"></p></div>
           </div>
         </div>
 
@@ -560,6 +560,10 @@
       $('taskStaging').textContent = t.staging || '-';
       $('taskTotal').textContent = fmt(t.total);
       $('taskBinded').textContent = fmt(t.binded);
+      // COT Caksun: tidak ada Total Order; kolom B sheet = Total Binded.
+      var cak = S.mode === 'COT Caksun';
+      $('taskTotalBox').classList.toggle('hidden', cak);
+      $('taskBindedLabel').textContent = cak ? 'Total binded' : 'Binded qty';
     }
     $('cotInput').value = '';
     S.blocked = false;
@@ -872,7 +876,7 @@
             (r.status === 'MISSING' ? badge('MISSING') : '') +
             (r.by ? '<span class="block text-xs font-normal text-slate-600">' + esc(r.by) + '</span>' : '') + '</td>' +
           '<td class="py-2 px-2">' + esc(r.staging) + '</td>' +
-          '<td class="py-2 px-2 text-right font-cond text-xl font-bold">' + fmt(r.total) + '</td>' +
+          '<td class="py-2 px-2 text-right font-cond text-xl font-bold">' + (sub === 'cak' ? '-' : fmt(r.total)) + '</td>' +
           '<td class="py-2 pl-2 pr-3 text-right font-cond text-xl font-bold">' + fmt(r.binded) + '</td></tr>';
       }).join('') : '<tr><td colspan="5" class="p-4 text-slate-600">' + (sub === 'cak' ? 'Belum ada COT di sheet COT Caksun.' : 'Belum ada COT di sheet Need to COTR Diluar Inventory.') + '</td></tr>';
     } catch (e) {
